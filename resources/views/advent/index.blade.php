@@ -56,7 +56,13 @@
                 <p class="calendar-note">Your cleared games are saved in this browser on this device. Come back tomorrow for the next game!</p>
             @endif
         </section>
-        <footer>Made with a little Christmas magic <span aria-hidden="true">✦</span></footer>
+        <footer>
+            <p>Made with a little Christmas magic <span aria-hidden="true">✦</span></p>
+            <nav class="footer-links" aria-label="Creator links">
+                <a href="https://github.com/Anthony-BouKhalil" target="_blank" rel="noopener noreferrer">More of my work on GitHub</a>
+                <a href="https://github.com/sponsors/Anthony-BouKhalil" target="_blank" rel="noopener noreferrer">Support me on GitHub Sponsors</a>
+            </nav>
+        </footer>
     </main>
 </body>
 </html>

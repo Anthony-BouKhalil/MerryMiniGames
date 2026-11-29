@@ -7,6 +7,18 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Run with Docker
+
+Start the game with Docker Compose:
+
+```sh
+docker compose up --build
+```
+
+Open [http://localhost:8080](http://localhost:8080). Compose builds the app and its Vite assets, creates the application key, and runs database migrations on startup. The SQLite database and generated key persist in the `app-storage` volume. Stop the app with `docker compose down`; use `docker compose down --volumes` only when you want to delete that saved data.
+
+To use a different local port or game year, set `APP_PORT` and `ADVENT_YEAR` before starting Compose.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

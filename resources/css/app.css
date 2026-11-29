@@ -54,7 +54,11 @@ a.door:hover, a.door:focus-visible { transform: translateY(-2px); box-shadow: 0 
 .calendar-note, .preview-note { margin: 15px 3px 0; color: var(--muted); font-size: .81rem; text-align: center; }
 .preview-note { color: var(--berry); font-weight: 700; }
 footer { padding: 20px 0 0; color: var(--muted); font-size: .78rem; text-align: center; }
+footer p { margin: 0; }
 footer span { color: var(--berry); }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
+.footer-links a { color: var(--pine); font-weight: 700; text-underline-offset: 3px; }
+.footer-links a:focus-visible { outline: 3px solid var(--berry); outline-offset: 3px; }
 .game-shell { position: relative; padding-top: 14px; }
 .back-link { display: inline-flex; gap: 5px; align-items: center; color: var(--pine); font-weight: 800; text-decoration: none; }
 .game-heading { padding: 28px 4px 8px; text-align: center; }
