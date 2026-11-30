@@ -15,9 +15,9 @@ Start the game with Docker Compose:
 docker compose up --build
 ```
 
-Open [http://localhost:8080](http://localhost:8080). Compose builds the app and its Vite assets, creates the application key, and runs database migrations on startup. The SQLite database and generated key persist in the `app-storage` volume. Stop the app with `docker compose down`; use `docker compose down --volumes` only when you want to delete that saved data.
+Open [http://localhost:8080](http://localhost:8080). Compose builds the app and its Vite assets and creates the application key on startup. The app does not use a database; the generated key and runtime files persist in the `app-storage` volume. Stop the app with `docker compose down`; use `docker compose down --volumes` only when you want to delete that saved data.
 
-To use a different local port or game year, set `APP_PORT` and `ADVENT_YEAR` before starting Compose.
+To configure the container, create `.env` from `.env.example` if you don't already have one. Compose mounts the project directory read/write at `/var/www/html`, so edits to PHP, Blade templates, and `.env` on the host are visible to the running app; `.env` changes are read on the next request. A Node 22 service compiles the frontend assets at startup and watches `resources` for CSS and JavaScript changes, so you only need to refresh the page to see frontend edits. Set `APP_PORT` to customize the local port; after changing it, run `docker compose up -d` to update the port mapping. Set `ADVENT_YEAR` to customize the game year. To preview all doors, set `APP_ENV=local` and `ADVENT_PREVIEW=true` in `.env`. The `storage` directory remains in the persistent `app-storage` volume.
 
 ## About Laravel
 

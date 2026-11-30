@@ -1,10 +1,23 @@
 #!/bin/sh
 set -eu
 
-DB_DATABASE="${DB_DATABASE:-database/database.sqlite}"
-mkdir -p "$(dirname "$DB_DATABASE")" storage/app storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache
-touch "$DB_DATABASE"
+mkdir -p storage/app storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache
 chown -R www-data:www-data storage bootstrap/cache
+
+if ! php -r '
+$manifest = json_decode(@file_get_contents("public/build/manifest.json"), true);
+if (!is_array($manifest) || !$manifest) {
+    exit(1);
+}
+foreach ($manifest as $asset) {
+    if (!isset($asset["file"]) || !is_file("public/build/" . $asset["file"])) {
+        exit(1);
+    }
+}
+'; then
+    mkdir -p public/build
+    cp -R /opt/merryminigames-build/. public/build/
+fi
 
 if [ -z "${APP_KEY:-}" ]; then
     APP_KEY_FILE=storage/app/docker-app-key
@@ -21,6 +34,5 @@ if [ -z "${APP_KEY:-}" ]; then
 fi
 
 php artisan package:discover --ansi
-php artisan migrate --force --no-interaction
 
 exec apache2-foreground
