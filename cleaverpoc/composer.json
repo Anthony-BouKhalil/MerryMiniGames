@@ -1,0 +1,33 @@
+{
+    "name": "merrymonstergames/cleaver-poc",
+    "description": "A Cleaver static-site proof of concept for MerryMiniGames",
+    "type": "project",
+    "license": "MIT",
+    "keywords": ["laravel", "static", "site", "generator", "blade", "json", "markdown"],
+    "authors": [
+        {
+            "name": "Anthony BouKhalil",
+            "homepage": "https://github.com/Anthony-BouKhalil",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "aschmelyun/laravel-blade": "^8.0",
+        "symfony/finder": "^5.1",
+        "codedungeon/php-cli-colors": "~1.0",
+        "ext-json": "*",
+        "symfony/filesystem": "^5.1",
+        "erusev/parsedown-extra": "^0.8.1",
+        "symfony/console": "^5.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Aschmelyun\\Cleaver\\": "src/"
+        }
+    },
+    "scripts": {
+        "build": "@php scripts/build.php"
+    },
+    "prefer-stable": true
+}

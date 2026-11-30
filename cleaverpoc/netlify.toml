@@ -1,0 +1,3 @@
+[build]
+  command = "composer install --no-dev --no-interaction && php scripts/build.php"
+  publish = "dist"

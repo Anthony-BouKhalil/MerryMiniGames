@@ -19,6 +19,10 @@ Open [http://localhost:8080](http://localhost:8080). Compose builds the app and 
 
 To configure the container, create `.env` from `.env.example` if you don't already have one. Compose mounts the project directory read/write at `/var/www/html`, so edits to PHP, Blade templates, and `.env` on the host are visible to the running app; `.env` changes are read on the next request. A Node 22 service compiles the frontend assets at startup and watches `resources` for CSS and JavaScript changes, so you only need to refresh the page to see frontend edits. Set `APP_PORT` to customize the local port; after changing it, run `docker compose up -d` to update the port mapping. Set `ADVENT_YEAR` to customize the game year. To preview all doors, set `APP_ENV=local` and `ADVENT_PREVIEW=true` in `.env`. The `storage` directory remains in the persistent `app-storage` volume.
 
+## Cleaver proof of concept
+
+An experimental static-site version lives in [`cleaverpoc/`](cleaverpoc/README.md). It uses Cleaver to generate the calendar and game pages; its browser-only unlock checks are not server-side access control.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
